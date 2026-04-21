@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mithaas Glow – Mithai but make it skincare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fdf8f2;
+      --blush: #f5e6d8;
+      --rose: #e8c4a8;
+      --mauve: #c9968a;
+      --saffron: #d4956a;
+      --dark: #3a2a20;
+      --text: #5a3d2b;
+      --muted: #9c7a6a;
+      --card-bg: #fff9f4;
+      --border: rgba(201,150,138,0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--blush); }
+    ::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 3px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4%;
+      background: rgba(253,248,242,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex; gap: 2.2rem; list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--saffron); }
+
+    .nav-cta {
+      background: var(--saffron);
+      color: #fff !important;
+      padding: 0.5rem 1.3rem !important;
+      border-radius: 50px;
+      font-weight: 500 !important;
+    }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--text); border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 8rem 6% 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,196,168,0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-bg-circle.c1 { width: 600px; height: 600px; top: -100px; right: -150px; }
+    .hero-bg-circle.c2 { width: 400px; height: 400px; bottom: 0; left: -100px; background: radial-gradient(circle, rgba(212,149,106,0.18) 0%, transparent 70%); }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 10vw, 7.5rem);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.35s forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--saffron);
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      font-style: italic;
+      color: var(--mauve);
+      margin-bottom: 0.7rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s forwards;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 380px;
+      margin: 0 auto 2.4rem;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.65s forwards;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+
+    .btn-primary {
+      background: var(--saffron);
+      color: #fff;
+      padding: 0.85rem 2.2rem;
+      border: none; border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(212,149,106,0.38);
+      background: #c07d50;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      padding: 0.85rem 2.2rem;
+      border: 1px solid var(--rose);
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.25s, border-color 0.25s, color 0.25s;
+      display: inline-block;
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      border-color: var(--saffron);
+      color: var(--saffron);
+    }
+
+    .hero-scroll {
+      position: absolute; bottom: 2rem;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px;
+      opacity: 0;
+      animation: fadeUp 0.9s 1.1s forwards;
+    }
+
+    .hero-scroll span {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--rose), transparent);
+      animation: scrollPulse 1.8s infinite;
+    }
+
+    /* TRUST BAR */
+    .trust-bar {
+      background: var(--blush);
+      padding: 1.2rem 4%;
+      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trust-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+      opacity: 0;
+      animation: fadeIn 0.8s 0.3s forwards;
+    }
+
+    .trust-item .icon { font-size: 1rem; }
+
+    /* SECTION COMMON */
+    section { padding: 5rem 6%; }
+
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 300;
+      color: var(--dark);
+      line-height: 1.15;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--saffron);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    /* PRODUCTS */
+    .products { background: #fff; }
+
+    .products-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.8rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.25,0.8,0.25,1), box-shadow 0.35s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(90,61,43,0.1);
+    }
+
+    .product-card:hover .card-overlay { opacity: 1; }
+
+    .card-img-wrap {
+      position: relative;
+      overflow: hidden;
+      height: 240px;
+      background: linear-gradient(135deg, #fdf0e6 0%, #f5dcc8 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .card-overlay {
+      position: absolute; inset: 0;
+      background: rgba(212,149,106,0.12);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .quick-view {
+      background: #fff;
+      color: var(--saffron);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      border: 1px solid var(--saffron);
+    }
+
+    .card-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--saffron);
+      color: #fff;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    .soap-emoji {
+      font-size: 5rem;
+      filter: drop-shadow(0 8px 20px rgba(90,61,43,0.15));
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    .product-card:hover .soap-emoji {
+      transform: scale(1.12) rotate(-5deg);
+    }
+
+    .card-body {
+      padding: 1.3rem 1.4rem 1.5rem;
+    }
+
+    .card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .card-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .card-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--saffron);
+    }
+
+    .card-btn {
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .card-btn:hover {
+      background: var(--saffron);
+      transform: scale(1.04);
+    }
+
+    /* PRODUCT MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(58,42,32,0.6);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--card-bg);
+      border-radius: 24px;
+      max-width: 780px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      transform: scale(0.94) translateY(20px);
+      transition: transform 0.35s cubic-bezier(0.34,1.3,0.64,1);
+    }
+
+    .modal-overlay.open .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-img {
+      background: linear-gradient(135deg, #fdf0e6 0%, #f0d8c0 100%);
+      display: flex; align-items: center; justify-content: center;
+      min-height: 340px;
+      font-size: 8rem;
+    }
+
+    .modal-content {
+      padding: 2.5rem 2rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      overflow-y: auto; max-height: 90vh;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: #fff;
+      border: none; width: 36px; height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .modal .section-label { margin-bottom: 0; }
+
+    .modal-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.1;
+    }
+
+    .modal-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--saffron);
+      font-weight: 600;
+    }
+
+    .modal-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .detail-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;
+    }
+
+    .detail-chip {
+      background: var(--blush);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+    }
+
+    .detail-chip .label {
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .detail-chip .value {
+      font-size: 0.8rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .modal-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.5rem; }
+
+    .btn-insta {
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border: none; border-radius: 50px;
+      font-size: 0.8rem; font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.06em;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-insta:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    .btn-wa {
+      background: #25d366;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border: none; border-radius: 50px;
+      font-size: 0.8rem; font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.06em;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-wa:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    /* ABOUT */
+    .about {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 420px;
+    }
+
+    .about-blob {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #f5dcc8, #e8c4a8);
+      border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
+      animation: blobMorph 8s ease-in-out infinite;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 7rem;
+    }
+
+    .about-float {
+      position: absolute;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.8rem 1.2rem;
+      font-size: 0.75rem;
+      color: var(--text);
+      box-shadow: 0 6px 24px rgba(90,61,43,0.08);
+      white-space: nowrap;
+    }
+
+    .about-float.f1 { bottom: 20px; left: -10px; }
+    .about-float.f2 { top: 30px; right: -10px; }
+
+    .about-float strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--saffron);
+    }
+
+    .about-text .section-title { margin-bottom: 1.2rem; }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .about-pills {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem;
+    }
+
+    .pill {
+      background: var(--blush);
+      color: var(--text);
+      font-size: 0.75rem;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+    }
+
+    /* TESTIMONIALS */
+    .testimonials { background: var(--blush); }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 1.8rem;
+      border: 1px solid var(--border);
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .testimonial-card:hover { transform: translateY(-4px); }
+
+    .testimonial-card .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      color: var(--rose);
+      line-height: 0.5;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .testimonial-card p {
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+
+    .reviewer {
+      display: flex; align-items: center; gap: 0.7rem;
+    }
+
+    .reviewer-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--saffron));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .reviewer-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .reviewer-handle {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .stars {
+      color: var(--saffron);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+    }
+
+    /* FAQ */
+    .faq { background: #fff; }
+
+    .faq-inner { max-width: 700px; margin: 0 auto; }
+
+    .faq-header { text-align: center; margin-bottom: 3rem; }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none; border: none;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 0;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--dark);
+      gap: 1rem;
+    }
+
+    .faq-q .faq-icon {
+      font-size: 1.2rem; color: var(--saffron);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.3s;
+    }
+
+    .faq-item.open .faq-a { max-height: 200px; padding-bottom: 1rem; }
+
+    .faq-a p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+      background: linear-gradient(135deg, var(--blush) 0%, var(--cream) 100%);
+    }
+
+    .contact-card {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 20px 60px rgba(90,61,43,0.07);
+    }
+
+    .contact-icon {
+      font-size: 3rem; margin-bottom: 1rem;
+    }
+
+    .contact-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      margin-bottom: 1.8rem;
+    }
+
+    .contact-actions {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    }
+
+    .insta-handle {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: var(--saffron);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      margin-top: 1.2rem;
+      transition: opacity 0.2s;
+    }
+
+    .insta-handle:hover { opacity: 0.75; }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      padding: 2.5rem 4%;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-links {
+      display: flex; justify-content: center; gap: 2rem;
+      list-style: none;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--saffron); }
+
+    .footer-insta {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: var(--saffron);
+      text-decoration: none;
+      font-size: 0.82rem;
+      margin-bottom: 1.5rem;
+      transition: opacity 0.2s;
+    }
+
+    .footer-insta:hover { opacity: 0.75; }
+
+    footer p {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.28);
+    }
+
+    /* MOBILE NAV */
+    .nav-mobile { display: none; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50%       { opacity: 1; transform: scaleY(1.15); }
+    }
+
+    @keyframes blobMorph {
+      0%,100% { border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%; }
+      33%     { border-radius: 40% 60% 45% 55% / 55% 40% 60% 45%; }
+      66%     { border-radius: 55% 45% 40% 60% / 40% 60% 55% 45%; }
+    }
+
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .nav-mobile {
+        display: none;
+        position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+        background: var(--cream);
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem 6%;
+        flex-direction: column; gap: 1.2rem;
+      }
+
+      .nav-mobile.open { display: flex; }
+
+      .nav-mobile a {
+        text-decoration: none;
+        color: var(--text);
+        font-size: 0.9rem;
+        letter-spacing: 0.08em;
+      }
+
+      .about { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-visual { height: 280px; }
+      .about-float.f1 { bottom: 10px; left: 0; }
+      .about-float.f2 { top: 10px; right: 0; }
+
+      .modal { grid-template-columns: 1fr; }
+      .modal-img { min-height: 200px; font-size: 5rem; }
+
+      .trust-bar { gap: 1.5rem; }
+
+      .detail-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Mithaas Glow</a>
+  <ul class="nav-links">
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#about">Story</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="https://instagram.com/mithaasglow" target="_blank" class="nav-cta">Order Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile" id="mobileMenu">
+  <a href="#products" onclick="toggleMenu()">Shop</a>
+  <a href="#about" onclick="toggleMenu()">Our Story</a>
+  <a href="#faq" onclick="toggleMenu()">FAQ</a>
+  <a href="https://instagram.com/mithaasglow" target="_blank">Order on Instagram</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+
+  <p class="hero-eyebrow">✦ Handmade with love ✦</p>
+  <h1>Mithaas <em>Glow</em></h1>
+  <p class="hero-tagline">"Mithai… but make it skincare 🧼✨"</p>
+  <p class="hero-sub">Handmade soaps that look like real Indian sweets — too pretty to use, too good not to.</p>
+  <div class="hero-actions">
+    <a href="#products" class="btn-primary">Shop Now ↓</a>
+    <a href="#about" class="btn-ghost">Our Story</a>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="icon">🌿</span> 100% Skin-Friendly</div>
+  <div class="trust-item"><span class="icon">🎁</span> Unique Gift Idea</div>
+  <div class="trust-item"><span class="icon">✋</span> Handcrafted Each Piece</div>
+  <div class="trust-item"><span class="icon">🌸</span> All Skin Types</div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header fade-in-up">
+    <p class="section-label">Our Collection</p>
+    <h2 class="section-title">Soap that looks like <em>mithai</em></h2>
+    <p class="section-subtitle">Each bar is handcrafted to mimic the look of your favourite Indian sweets. Gifting will never be the same.</p>
+  </div>
+
+  <div class="products-grid">
+
+    <div class="product-card fade-in-up" onclick="openModal('ladoo')">
+      <div class="card-img-wrap">
+        <div class="card-badge">Bestseller</div>
+        <div class="card-overlay"><span class="quick-view">View Details</span></div>
+        <span class="soap-emoji">🟠</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">Motichoor Ladoo Soap</h3>
+        <p class="card-desc">Warm saffron & orange blossom. Round, golden, and gorgeous — just like the real thing.</p>
+        <div class="card-footer">
+          <span class="card-price">₹149</span>
+          <a href="https://instagram.com/mithaasglow" target="_blank" class="card-btn" onclick="event.stopPropagation()">Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-in-up" onclick="openModal('kaju')" style="transition-delay:0.1s">
+      <div class="card-img-wrap">
+        <div class="card-badge">Fan Favourite</div>
+        <div class="card-overlay"><span class="quick-view">View Details</span></div>
+        <span class="soap-emoji">🔷</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">Kaju Katli Soap</h3>
+        <p class="card-desc">Silvery soft, diamond-shaped bars with a delicate vanilla & almond fragrance.</p>
+        <div class="card-footer">
+          <span class="card-price">₹159</span>
+          <a href="https://instagram.com/mithaasglow" target="_blank" class="card-btn" onclick="event.stopPropagation()">Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-in-up" onclick="openModal('jalebi')" style="transition-delay:0.2s">
+      <div class="card-img-wrap">
+        <div class="card-badge">New</div>
+        <div class="card-overlay"><span class="quick-view">View Details</span></div>
+        <span class="soap-emoji">🌀</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">Jalebi Soap</h3>
+        <p class="card-desc">The swirly, citrusy one. Bright saffron spirals that make your bathroom aesthetic.</p>
+        <div class="card-footer">
+          <span class="card-price">₹149</span>
+          <a href="https://instagram.com/mithaasglow" target="_blank" class="card-btn" onclick="event.stopPropagation()">Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-in-up" onclick="openModal('barfi')" style="transition-delay:0.3s">
+      <div class="card-img-wrap">
+        <div class="card-badge">Limited</div>
+        <div class="card-overlay"><span class="quick-view">View Details</span></div>
+        <span class="soap-emoji">🟪</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">Colourful Barfi Soap</h3>
+        <p class="card-desc">Pastel squares with rose & pistachio notes — a gifting masterpiece in every shade.</p>
+        <div class="card-footer">
+          <span class="card-price">₹159</span>
+          <a href="https://instagram.com/mithaasglow" target="_blank" class="card-btn" onclick="event.stopPropagation()">Order Now</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div class="about-visual fade-in-up">
+      <div class="about-blob">🍬</div>
+      <div class="about-float f1">
+        <strong>100%</strong>
+        Handmade
+      </div>
+      <div class="about-float f2">
+        <strong>4+</strong>
+        Varieties
+      </div>
+    </div>
+    <div class="about-text fade-in-up">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Skincare that feels like <em>celebration</em></h2>
+      <p>Mithaas Glow is a handmade brand creating soaps inspired by Indian sweets. Each product is crafted with love to make skincare fun, aesthetic, and deeply rooted in our culture.</p>
+      <p>We believe self-care should feel as joyful as biting into a freshly made kaju katli. Every bar is poured, shaped, and finished by hand — because you deserve something made with intention.</p>
+      <a href="https://instagram.com/mithaasglow" target="_blank" class="btn-primary">Follow our Journey</a>
+      <div class="about-pills">
+        <span class="pill">✦ Handmade</span>
+        <span class="pill">🎁 Gifting Favourite</span>
+        <span class="pill">🌿 Skin-Friendly</span>
+        <span class="pill">🇮🇳 Desi Roots</span>
+        <span class="pill">💛 Made with Love</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header fade-in-up">
+    <p class="section-label">Happy Customers</p>
+    <h2 class="section-title">They tried it. They <em>loved it.</em></h2>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-in-up">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p>I bought the Kaju Katli set as a Diwali gift and literally everyone asked me where I got it from. Absolutely gorgeous packaging and the soap smells divine!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">😍</div>
+        <div>
+          <div class="reviewer-name">Priya S.</div>
+          <div class="reviewer-handle">@priya.buys.things</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card fade-in-up" style="transition-delay:0.1s">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p>The Motichoor Ladoo soap is so accurate I almost took a bite 😂 My skin feels so soft after using it. Ordered 3 more already!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">🌸</div>
+        <div>
+          <div class="reviewer-name">Anika R.</div>
+          <div class="reviewer-handle">@anika.glows</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card fade-in-up" style="transition-delay:0.2s">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p>Got the Barfi set for my mom's birthday. She thought it was actual mithai at first! The best unique gift I've found in a long time.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">✨</div>
+        <div>
+          <div class="reviewer-name">Meera K.</div>
+          <div class="reviewer-handle">@meerafinds</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="faq-header fade-in-up">
+      <p class="section-label">Got Questions?</p>
+      <h2 class="section-title">We thought you'd <em>ask</em></h2>
+    </div>
+
+    <div class="faq-item fade-in-up">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is it edible? 👀
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p>No, please don't eat it 😭 It looks exactly like mithai but it's 100% soap. It smells amazing though — we understand the confusion!</p></div>
+    </div>
+
+    <div class="faq-item fade-in-up">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is it safe for sensitive skin?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p>Yes! All our soaps are made with a gentle, skin-friendly soap base and only cosmetic-grade, skin-safe colors and fragrances. Suitable for all skin types including sensitive skin.</p></div>
+    </div>
+
+    <div class="faq-item fade-in-up">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What are the ingredients?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p>Our soaps contain a premium melt-and-pour soap base, cosmetic-grade fragrances, and skin-safe oxide colors. No harsh chemicals, no parabens.</p></div>
+    </div>
+
+    <div class="faq-item fade-in-up">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How do I order?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p>Simply DM us on Instagram <strong>@mithaasglow</strong> with the product name and quantity. We'll confirm your order, share the total, and arrange delivery. It's that simple!</p></div>
+    </div>
+
+    <div class="faq-item fade-in-up">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Do you do custom / bulk gifting orders?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a"><p>Absolutely! We love bulk gifting orders for weddings, Diwali, baby showers, and corporate events. DM us on Instagram and we'll create a custom package for you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-card fade-in-up">
+    <div class="contact-icon">💌</div>
+    <h3>Ready to order?</h3>
+    <p>DM us on Instagram to place your order. We'll respond within 24 hours. No complicated forms — just a quick message and your soap is on its way!</p>
+    <div class="contact-actions">
+      <a href="https://instagram.com/mithaasglow" target="_blank" class="btn-insta">
+        📸 DM on Instagram
+      </a>
+      <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%20want%20to%20order%20from%20Mithaas%20Glow%20🧼" target="_blank" class="btn-wa">
+        💬 WhatsApp Us
+      </a>
+    </div>
+    <a href="https://instagram.com/mithaasglow" target="_blank" class="insta-handle">@mithaasglow</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mithaas Glow</div>
+  <p class="footer-tagline">"Mithai… but make it skincare 🧼✨"</p>
+  <ul class="footer-links">
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://instagram.com/mithaasglow" target="_blank" class="footer-insta">
+    📸 @mithaasglow
+  </a>
+  <p>© 2025 Mithaas Glow. Handmade with 💛 in India.</p>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-content">
+      <p class="section-label" id="modalLabel"></p>
+      <h2 class="modal-name" id="modalName"></h2>
+      <p class="modal-price" id="modalPrice"></p>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="detail-row">
+        <div class="detail-chip">
+          <span class="label">Ingredients</span>
+          <span class="value" id="modalIngredients"></span>
+        </div>
+        <div class="detail-chip">
+          <span class="label">Skin Type</span>
+          <span class="value">All Skin Types</span>
+        </div>
+        <div class="detail-chip">
+          <span class="label">Best For</span>
+          <span class="value">Daily use & Gifting</span>
+        </div>
+        <div class="detail-chip">
+          <span class="label">Handmade</span>
+          <span class="value">✦ Yes, every piece</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a id="modalInstaBtn" href="https://instagram.com/mithaasglow" target="_blank" class="btn-insta">📸 Order via Instagram</a>
+        <a id="modalWaBtn" href="#" target="_blank" class="btn-wa">💬 Order via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const products = {
+    ladoo: {
+      label: "Bestseller · Motichoor Collection",
+      name: "Motichoor Ladoo Soap",
+      price: "₹149",
+      emoji: "🟠",
+      desc: "Looks like real mithai but it's soap! This gorgeous round bar is inspired by the golden Motichoor Ladoo. Warm saffron & orange blossom fragrance that fills your bathroom with festival vibes.",
+      ingredients: "Soap base, saffron fragrance, cosmetic-grade orange pigment"
+    },
+    kaju: {
+      label: "Fan Favourite · Kaju Collection",
+      name: "Kaju Katli Soap",
+      price: "₹159",
+      emoji: "🔷",
+      desc: "The iconic silver diamond — reimagined as soap. Delicate vanilla & almond fragrance that's as smooth as the original. Perfect for gifting and feels incredibly luxurious.",
+      ingredients: "Soap base, vanilla & almond fragrance, silver mica powder"
+    },
+    jalebi: {
+      label: "New · Jalebi Collection",
+      name: "Jalebi Soap",
+      price: "₹149",
+      emoji: "🌀",
+      desc: "The swirly, spiraling soap that's impossible to resist. Bright citrus & saffron fragrance, handpoured into the iconic jalebi spiral shape. Turns any bathroom into an aesthetic corner.",
+      ingredients: "Soap base, citrus & saffron fragrance, cosmetic-grade yellow/orange pigment"
+    },
+    barfi: {
+      label: "Limited Edition · Barfi Collection",
+      name: "Colourful Barfi Soap",
+      price: "₹159",
+      emoji: "🟪",
+      desc: "Pastel perfection. Square barfi bars in soft rose, mint, and lavender shades with a delicate rose & pistachio fragrance. The ultimate gifting soap — it looks too good to unwrap.",
+      ingredients: "Soap base, rose & pistachio fragrance, pastel cosmetic pigments"
+    }
+  };
+
+  function openModal(id) {
+    const p = products[id];
+    document.getElementById('modalLabel').textContent = p.label;
+    document.getElementById('modalName').textContent = p.name;
+    document.getElementById('modalPrice').textContent = p.price;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalIngredients').textContent = p.ingredients;
+    document.getElementById('modalImg').textContent = p.emoji;
+    const waMsg = encodeURIComponent(`Hi! I want to order ${p.name} (${p.price}) from Mithaas Glow 🧼`);
+    document.getElementById('modalWaBtn').href = `https://wa.me/91XXXXXXXXXX?text=${waMsg}`;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+  }
+
+  function closeModalDirect() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModalDirect();
+  });
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Intersection Observer for fade-in-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
